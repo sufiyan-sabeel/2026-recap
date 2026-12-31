@@ -22,6 +22,26 @@ A single-page personal digital documentary of Umaiz Sufiyan's 2026 — projects,
 | 06 | Next chapter | The 2027 manifesto |
 | 07 | Creator | About Umaiz, with links to GitHub, Instagram and YouTube |
 
+## Screenshots
+
+| Hero | Timeline |
+| --- | --- |
+| ![Hero](screenshots/hero.jpg) | ![Timeline](screenshots/timeline.jpg) |
+
+| Projects | Archive |
+| --- | --- |
+| ![Projects](screenshots/projects.jpg) | ![Archive](screenshots/archive.jpg) |
+
+| Telemetry | Postmortems |
+| --- | --- |
+| ![Telemetry](screenshots/stats.jpg) | ![Postmortems](screenshots/failures.jpg) |
+
+| Creator | Mobile |
+| --- | --- |
+| ![Creator](screenshots/creator.jpg) | ![Mobile](screenshots/mobile.jpg) |
+
+Captured at 1280×820 (mobile at 430×900) from `index.html`.
+
 ## Archive data
 
 Section 03 reads a ChatGPT export (`conversations.json`). Pick or drop the file in the page and it is parsed in the browser and stored in IndexedDB — nothing is uploaded. The section is empty until a file is loaded.
@@ -34,6 +54,10 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
+
+## Changelog
+
+Release notes live in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
