@@ -55,6 +55,31 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Quality checks
+
+A GitHub Actions workflow runs a Lighthouse audit on every push to `main`, on pull requests, on manual dispatch, and weekly.
+
+- **Workflow:** `.github/workflows/lighthouse.yml`
+- **Config:** `lighthouserc.json` — Lighthouse CI serves the repo folder itself, so the audit always measures the committed `index.html`, not the last deployed Pages build.
+- **Runs:** 3 desktop passes per run; reports are uploaded as the `lighthouse-report` artifact and kept for 30 days.
+
+Assertions that fail the job:
+
+| Check | Threshold |
+| --- | --- |
+| Accessibility | score ≥ 95 |
+| SEO | score ≥ 90 |
+| `color-contrast`, `image-alt`, `label`, `link-name`, `button-name`, `html-has-lang`, `meta-viewport` | must pass |
+| Performance | score ≥ 85 (warning only) |
+| Best practices | score ≥ 90 (warning only) |
+
+Run it locally:
+
+```bash
+npm install --global @lhci/cli@0.14.x
+lhci autorun --config=./lighthouserc.json
+```
+
 ## Changelog
 
 Release notes live in [CHANGELOG.md](CHANGELOG.md).
