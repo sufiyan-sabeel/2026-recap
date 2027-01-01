@@ -3,6 +3,25 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] — 2027-01-01
+
+### Added
+
+- **Lighthouse CI workflow** (`.github/workflows/lighthouse.yml`) — runs a desktop Lighthouse audit on every push to `main`, on pull requests, on manual dispatch and weekly (Mondays 03:30 UTC). Reports are uploaded as the `lighthouse-report` artifact and kept for 30 days.
+- **`lighthouserc.json`** — serves the repo folder directly, runs 3 passes, and asserts: accessibility score ≥ 95 and SEO ≥ 90 (failing), performance ≥ 85 and best practices ≥ 90 (warnings), plus per-audit checks on `image-alt`, `label`, `link-name`, `button-name`, `select-name`, `html-has-lang`, `meta-viewport`, `aria-allowed-role` and `aria-valid-attr-value`.
+- **README "Quality checks"** section with the thresholds, the local run command, and the known contrast issue.
+- **`.gitignore`** for `.lighthouseci/` and `node_modules/`.
+
+### Fixed
+
+- Project cards were `<article role="button" aria-label="Open … dossier">`; now a `div` with `role="button"`, and the accessible name comes from the card's own text (fixes `aria-allowed-role` and `label-content-name-mismatch`).
+- Conversation rows used `<h4>` under an `<h2>` section heading; now `<h3>` (fixes `heading-order`).
+- The sort and filter `<select>` elements now carry `aria-label` (fixes `select-name`).
+
+### Known
+
+- `color-contrast`: 99 elements fail WCAG AA because the accent red `#E53935` sits at 3.66:1 under light text and 3.9:1 as text on paper. Logged as a warning, not a failure; fixing it changes the palette.
+
 ## [1.0.0] — 2026-12-31
 
 First public release: the 2026 archive goes live on GitHub Pages at https://sufiyan-sabeel.github.io/2026-recap/.

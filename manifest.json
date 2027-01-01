@@ -1,0 +1,14 @@
+[
+  {
+    "url": "http://localhost:37517/index.html",
+    "isRepresentativeRun": true,
+    "htmlPath": "/scratch/work/2026-recap/localhost-_index_html-2027_01_01_14_49_43.report.html",
+    "jsonPath": "/scratch/work/2026-recap/localhost-_index_html-2027_01_01_14_49_43.report.json",
+    "summary": {
+      "performance": 0.97,
+      "accessibility": 0.96,
+      "best-practices": 1,
+      "seo": 1
+    }
+  }
+]

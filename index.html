@@ -1732,7 +1732,7 @@
             <button class="chip accent-active" data-status="ARCHIVED">ARCHIVED</button>
           </div>
           <div class="filter-group">
-            <select id="projectSort" class="select-box" style="width:auto;padding:7px 10px;">
+            <select id="projectSort" class="select-box" aria-label="Sort projects" style="width:auto;padding:7px 10px;">
               <option value="featured">Sort: Archive Order</option>
               <option value="name">Sort: A → Z</option>
               <option value="status">Sort: Status</option>
@@ -1782,10 +1782,10 @@
 
         <div class="archive-controls">
           <input type="search" id="convoSearch" class="input-box" placeholder="Search titles, descriptions, or imported message text..." />
-          <select id="convoMonth" class="select-box">
+          <select id="convoMonth" class="select-box" aria-label="Filter conversations by month">
             <option value="ALL">All Months</option>
           </select>
-          <select id="convoProject" class="select-box">
+          <select id="convoProject" class="select-box" aria-label="Filter conversations by linked project">
             <option value="ALL">All Linked Projects</option>
           </select>
           <button class="btn btn-sm" id="convoFavOnlyBtn" style="height:100%;">★ FAVORITES</button>
@@ -2874,7 +2874,7 @@
                </div>`;
           const linkedCount = allConversations().filter(c => c.project === p.id).length;
           return `
-            <article class="project-card" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(p.name)} dossier">
+            <div class="project-card" data-project-id="${p.id}" tabindex="0" role="button">
               <div class="project-card-top">
                 <span class="project-card-idx">${p.idx} / ${escapeHtml(p.category)}</span>
                 <span class="badge ${STATUS_CLASS[p.status] || ''}">${escapeHtml(p.status)}</span>
@@ -2891,7 +2891,7 @@
                 <span>${linkedCount} LINKED LOG${linkedCount === 1 ? '' : 'S'}</span>
                 <span style="color:var(--accent);">OPEN DOSSIER →</span>
               </div>
-            </article>
+            </div>
           `;
         }).join('');
       }
@@ -3111,7 +3111,7 @@
         return `
           <div class="convo-row ${isSel ? 'selected' : ''}" data-convo-id="${escapeHtml(c.id)}">
             <div>
-              <h4 class="convo-title">${highlightText(c.title, q)}</h4>
+              <h3 class="convo-title">${highlightText(c.title, q)}</h3>
               <p class="convo-snippet">${highlightText(snippet, q)}</p>
               <div class="convo-meta">
                 <span>${escapeHtml((c.date || '').slice(0, 16))}</span>
